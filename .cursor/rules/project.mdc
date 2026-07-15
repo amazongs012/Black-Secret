@@ -1,0 +1,35 @@
+---
+description: Black Secret 项目总规则（离线密码库）
+alwaysApply: true
+---
+
+# Black Secret 项目规则
+
+先读根目录 `AGENTS.md`。冲突时以代码为准。
+
+## 命令（唯一来源）
+
+- `flutter pub get` / `flutter analyze` / `flutter test` / `flutter run`
+- `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk`
+
+## 禁止
+
+- 为业务增加网络请求、遥测、云同步、`INTERNET` 权限
+- 明文落盘主密码或条目密码；把 `vaultKey` 写入非 secure 存储
+- UI 绕过 `VaultRepository` 直接操作 Hive / 加密
+- 编造本仓不存在的脚本（npm/pip/`dev.ps1`）
+- 把真实密钥、用户备份、keystore 口令写入仓库
+
+## 必须
+
+- 改加密或 `.bsvault` 格式时写明兼容策略
+- Session 锁定后清空内存中的密钥与条目明文
+- 指纹相关保持 `FlutterFragmentActivity`
+- 规划阶段用户认可前不改业务代码
+
+## 文档
+
+- 架构：`docs/architecture/`
+- 设计：`DESIGN.md`
+- 踩坑：`docs/common-errors/`
+- Skills：`.cursor/skills/`

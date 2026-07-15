@@ -1,0 +1,28 @@
+---
+description: 规划工作流：澄清 → 方案 → 任务分解；认可前禁止改代码
+alwaysApply: false
+---
+
+# Plan 工作流
+
+## 输入
+
+需求描述；建议同时 `@PROJECT_CONTEXT.md`、相关 `@docs/architecture/`。
+
+## 流程
+
+1. 澄清目标与非目标（尤其是否触及加密/备份兼容、Android 权限）
+2. 阅读 `docs/architecture/` 与匹配的 `.cursor/skills/`
+3. 列出影响面（文件、密钥流、UI、测试）
+4. 给出方案（含兼容与回滚注意）
+5. 任务分解
+6. 风险
+7. 验证计划：`flutter analyze` + `flutter test`（动 Android 则考虑 `build apk`）
+
+## 硬约束
+
+**用户明确认可前禁止修改业务代码。**
+
+## 产出章节
+
+概述 / 影响面 / 数据与密钥流 / UI / 任务 / 风险 / 验证 / 请确认
