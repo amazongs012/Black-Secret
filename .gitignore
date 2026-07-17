@@ -19,3 +19,14 @@ build/
 key.properties
 .metadata
 android/.kotlin/
+
+# Local AI coding harness (keep local, do not publish)
+AGENTS.md
+CLAUDE.md
+PROJECT_CONTEXT.md
+ai-harness-bootstrap-prompt.md
+cursor-harness-bootstrap-prompt.md
+代码与配置说明.md
+.agents/
+.cursor/
+.claude/
