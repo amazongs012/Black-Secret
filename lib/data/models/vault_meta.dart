@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+/// 保险库元数据：salt、verifier、指纹开关与 PBKDF2 迭代次数。
+///
+/// 不含主密码明文；verifier 用于校验输入是否正确。
 class VaultMeta {
   VaultMeta({
     required this.salt,

@@ -8,6 +8,9 @@ import 'core/security/vault_session.dart';
 import 'data/local/vault_storage.dart';
 import 'data/repositories/vault_repository.dart';
 
+/// 应用入口：初始化存储、会话与仓库后启动 UI。
+///
+/// 装配顺序为 Hive → [VaultSession] → [VaultRepository]，再经 [MultiProvider] 注入。
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([

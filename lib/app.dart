@@ -8,6 +8,7 @@ import 'features/unlock/unlock_page.dart';
 import 'features/vault_list/home_page.dart';
 import 'ui/theme/app_theme.dart';
 
+/// Black Secret 根组件：主题与根路由门控。
 class BlackSecretApp extends StatelessWidget {
   const BlackSecretApp({super.key});
 
@@ -22,6 +23,7 @@ class BlackSecretApp extends StatelessWidget {
   }
 }
 
+/// 根门控：无保险库 → 设置页；已锁定 → 解锁页；已解锁 → 首页。
 class _RootGate extends StatelessWidget {
   const _RootGate();
 

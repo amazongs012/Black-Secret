@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../data/repositories/vault_repository.dart';
 import '../../ui/theme/app_theme.dart';
 
+/// 首次建库页：设置并确认主密码。
 class SetupPage extends StatefulWidget {
   const SetupPage({super.key});
 

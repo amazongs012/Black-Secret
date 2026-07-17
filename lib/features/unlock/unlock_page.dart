@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../data/repositories/vault_repository.dart';
 import '../../ui/theme/app_theme.dart';
 
+/// 解锁页：主密码或（已启用时）指纹解锁。
 class UnlockPage extends StatefulWidget {
   const UnlockPage({super.key});
 

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/crypto/password_generator.dart';
 import '../../ui/theme/app_theme.dart';
 
+/// 弹出密码生成底部面板；确认后返回生成的密码，取消则返回 null。
 Future<String?> showPasswordGenerator(BuildContext context) {
   return showModalBottomSheet<String>(
     context: context,

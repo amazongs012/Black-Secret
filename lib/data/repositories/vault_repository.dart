@@ -12,6 +12,10 @@ import '../local/vault_storage.dart';
 import '../models/credential_entry.dart';
 import '../models/vault_meta.dart';
 
+/// 保险库业务唯一入口：建库、解锁、条目 CRUD、改密、备份与清空。
+///
+/// UI 应只依赖本类，勿直接读写 Hive 或调用加密细节。
+/// 会话锁定时会清空内存中的条目明文。
 class VaultRepository extends ChangeNotifier {
   VaultRepository({
     required VaultStorage storage,
@@ -45,6 +49,7 @@ class VaultRepository extends ChangeNotifier {
     super.dispose();
   }
 
+  /// 按更新时间倒序的只读条目列表。
   List<CredentialEntry> get entries {
     final sorted = List<CredentialEntry>.from(_entries)
       ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
@@ -56,11 +61,13 @@ class VaultRepository extends ChangeNotifier {
   bool get biometricEnabled => _meta?.biometricEnabled ?? false;
   String? get lastError => _lastError;
 
+  /// 从存储加载元数据（不解密条目）。
   Future<void> load() async {
     _meta = _storage.readMeta();
     notifyListeners();
   }
 
+  /// 首次创建保险库：派生密钥、写入 meta，并解锁会话。
   Future<bool> setupMasterPassword(String password) async {
     try {
       final salt = VaultCrypto.randomBytes(VaultCrypto.saltLength);
@@ -82,6 +89,7 @@ class VaultRepository extends ChangeNotifier {
     }
   }
 
+  /// 用主密码校验 verifier 并解锁，随后解密全部条目。
   Future<bool> unlockWithMasterPassword(String password) async {
     final meta = _meta;
     if (meta == null) {
@@ -111,6 +119,7 @@ class VaultRepository extends ChangeNotifier {
     return true;
   }
 
+  /// 生物识别通过后，从 Secure Storage 取包装密钥解锁。
   Future<bool> unlockWithBiometrics() async {
     final meta = _meta;
     if (meta == null || !meta.biometricEnabled) {
@@ -144,6 +153,7 @@ class VaultRepository extends ChangeNotifier {
     return true;
   }
 
+  /// 开关指纹解锁；开启时需已解锁并写入包装密钥。
   Future<bool> setBiometricEnabled(bool enabled) async {
     final meta = _meta;
     final keyBytes = _session.vaultKeyBytes;
@@ -176,6 +186,7 @@ class VaultRepository extends ChangeNotifier {
     return true;
   }
 
+  /// 修改主密码：用新密钥重加密全部条目并更新 salt / verifier。
   Future<bool> changeMasterPassword({
     required String currentPassword,
     required String newPassword,
@@ -238,6 +249,7 @@ class VaultRepository extends ChangeNotifier {
     }
   }
 
+  /// 加密并持久化条目（新建或更新），刷新 [updatedAt]。
   Future<CredentialEntry> saveEntry(CredentialEntry entry) async {
     final key = _session.vaultKey;
     if (key == null) {
@@ -257,6 +269,7 @@ class VaultRepository extends ChangeNotifier {
     return updated;
   }
 
+  /// 创建空白新条目（尚未落盘）。
   CredentialEntry createBlank() {
     return CredentialEntry(
       id: _uuid.v4(),
@@ -266,18 +279,21 @@ class VaultRepository extends ChangeNotifier {
     );
   }
 
+  /// 删除指定条目的密文与内存副本。
   Future<void> deleteEntry(String id) async {
     await _storage.deleteEncryptedEntry(id);
     _entries.removeWhere((e) => e.id == id);
     notifyListeners();
   }
 
+  /// 清空内存条目并锁定会话。
   void lock() {
     _entries.clear();
     _session.lock();
     notifyListeners();
   }
 
+  /// 校验主密码后导出 `.bsvault` 加密备份字节。
   Future<Uint8List> exportBackup(String masterPassword) async {
     final meta = _meta;
     if (meta == null || !_session.isUnlocked) {
@@ -302,6 +318,7 @@ class VaultRepository extends ChangeNotifier {
     );
   }
 
+  /// 导入备份；[replace] 为 true 时覆盖当前全部条目。
   Future<void> importBackup({
     required Uint8List bytes,
     required String masterPassword,
@@ -349,6 +366,7 @@ class VaultRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 清空本地保险库与指纹包装密钥，回到未建库状态。
   Future<void> wipeVault() async {
     await _storage.clearAll();
     await _biometric.clearWrappedKey();

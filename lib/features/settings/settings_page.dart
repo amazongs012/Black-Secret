@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../data/repositories/vault_repository.dart';
 import '../../ui/theme/app_theme.dart';
 
+/// 设置页：指纹开关、改主密码、导入导出备份、清空保险库。
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 

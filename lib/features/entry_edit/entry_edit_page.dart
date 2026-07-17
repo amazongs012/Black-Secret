@@ -7,6 +7,7 @@ import '../../data/repositories/vault_repository.dart';
 import '../../ui/theme/app_theme.dart';
 import '../generator/generator_sheet.dart';
 
+/// 条目编辑页：新建 / 修改 / 删除凭据，可调用密码生成器。
 class EntryEditPage extends StatefulWidget {
   const EntryEditPage({super.key, required this.entry, this.isNew = false});
 

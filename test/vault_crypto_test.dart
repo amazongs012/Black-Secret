@@ -2,6 +2,7 @@ import 'package:black_secret/core/crypto/backup_codec.dart';
 import 'package:black_secret/core/crypto/vault_crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// 加密原语与备份编解码单元测试。
 void main() {
   test('derive, verify and round-trip encrypt', () async {
     final salt = VaultCrypto.randomBytes(16);

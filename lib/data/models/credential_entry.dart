@@ -1,3 +1,6 @@
+/// 单条凭据（解密后的内存模型）。
+///
+/// 落盘前由 [VaultRepository] 序列化为 JSON 并 AES-GCM 加密。
 class CredentialEntry {
   CredentialEntry({
     required this.id,

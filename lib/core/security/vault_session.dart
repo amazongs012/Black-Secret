@@ -3,10 +3,11 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/widgets.dart';
 
-/// Holds the in-memory vault key and auto-locks after background timeout.
+/// 会话态：内存持有 vaultKey，后台超时后自动锁定并清空密钥。
 class VaultSession extends ChangeNotifier with WidgetsBindingObserver {
   VaultSession({this.lockAfter = const Duration(seconds: 60)});
 
+  /// 进入后台后超过此时长再回前台则锁定。
   final Duration lockAfter;
 
   SecretKey? _vaultKey;
@@ -18,14 +19,17 @@ class VaultSession extends ChangeNotifier with WidgetsBindingObserver {
   SecretKey? get vaultKey => _vaultKey;
   Uint8List? get vaultKeyBytes => _vaultKeyBytes;
 
+  /// 注册应用生命周期观察者（应在 [main] 中调用一次）。
   void attach() {
     WidgetsBinding.instance.addObserver(this);
   }
 
+  /// 取消生命周期观察。
   void detach() {
     WidgetsBinding.instance.removeObserver(this);
   }
 
+  /// 解锁并缓存密钥（仅内存）。
   void unlock(SecretKey key, Uint8List keyBytes) {
     _vaultKey = key;
     _vaultKeyBytes = Uint8List.fromList(keyBytes);
@@ -34,6 +38,7 @@ class VaultSession extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// 锁定并清空内存中的密钥字节。
   void lock() {
     _vaultKey = null;
     _vaultKeyBytes = null;

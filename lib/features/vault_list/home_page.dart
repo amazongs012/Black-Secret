@@ -8,6 +8,7 @@ import '../../ui/theme/app_theme.dart';
 import '../entry_edit/entry_edit_page.dart';
 import '../settings/settings_page.dart';
 
+/// 解锁后首页：条目列表、搜索、锁定与进入设置。
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
